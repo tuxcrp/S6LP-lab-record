@@ -1,0 +1,9 @@
+build: clean
+	mkdir ./out -p
+	gcc -o ./out/main -I./src/ ./src/main.c ./src/util.c ./src/scan.c
+
+run:
+	./out/main
+
+clean:
+	rm -f ./out/main
