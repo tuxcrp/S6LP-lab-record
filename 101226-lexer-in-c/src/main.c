@@ -91,6 +91,7 @@ static void run_lexer(const char *src) {
 }
 
 int main(void) {
+  printf("============\n");
   FILE *fptr = fopen("test/program.c", "r");
 
   if (fptr == NULL) {
@@ -107,5 +108,6 @@ int main(void) {
   }
 
   fclose(fptr);
+  printf("============\n");
   return 0;
 }
