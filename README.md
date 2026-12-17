@@ -6,6 +6,10 @@ S6LP Record
 This is the lab record for the S6 Language Processors Lab.
 </p>
 
+## Day One: Implementing a C file cleaner
+
+Designed and implemented a program to strip a c file of its comments and unwanted newlines.
+
 ## Day Two: Implementing a Basic Lexical Analyzer
 
 Designed a simple lexical analyzer using state transitions and implemented it C.
