@@ -41,9 +41,9 @@ void scan_identifier_or_keyword(const char *src, int *pos) {
 
   if (len > 0) {
     if (is_keyword(buffer)) {
-      printf("KEYWORD: %s\n", buffer);
+      printf("%-6s:   %s\n", "KEYWRD", buffer);
     } else {
-      printf("IDENTIFIER: %s\n", buffer);
+      printf("%-6s:   %s\n", "IDENT", buffer);
     }
   }
 }
@@ -71,7 +71,7 @@ void scan_number(const char *src, int *pos) {
 
   buffer[len] = '\0';
   if (len > 0) {
-    printf("NUMBER: %s\n", buffer);
+    printf("%-6s:   %s\n", "NUMBER", buffer);
   }
 }
 
@@ -94,13 +94,20 @@ void scan_operator(const char *src, int *pos) {
     (*pos)++;
   }
 
-  printf("OPERATOR: %s\n", op);
+  if (ch == '+' || ch == '-' || ch == '*' || ch == '/' || ch == '%') {
+    printf("%-6s:   %s\n", "ART-OP", op);
+  } else if (ch == '<' || ch == '>' ||
+             ((ch == '=' || ch == '!') && next == '=') ) {
+    printf("%-6s:   %s\n", "REL-OP", op);
+  } else {
+    printf("%-6s:   %s\n", "OP", op);
+  }
 }
 
 void scan_symbol(const char *src, int *pos) {
   char ch = src[*pos];
   (*pos)++;
-  printf("SYMBOL: %c\n", ch);
+  printf("%-6s:   %c\n", "SYMBOL", ch);
 }
 
 void scan_string(const char *src, int *pos) {
@@ -138,5 +145,5 @@ void scan_string(const char *src, int *pos) {
 
   buffer[len] = '\0';
 
-  printf("STRING: \"%s\"\n", buffer);
+  printf("%-6s:   \"%s\"\n", "STRING", buffer);
 }
